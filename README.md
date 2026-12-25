@@ -2,6 +2,11 @@
 
 > **Upload an image. Find what looks like it.**
 
+### 🚀 [Live demo — pixsearch-zarar.streamlit.app](https://pixsearch-zarar.streamlit.app)
+
+Try it in the browser: upload any photo, or tap a sample, and compare
+deep against classical search side by side.
+
 [![Deep Precision@1](https://img.shields.io/badge/Deep_P%401-97.7%25-0ea5e9?style=for-the-badge)](results/results.csv)
 [![Deep mAP](https://img.shields.io/badge/Deep_mAP-0.904-1d4ed8?style=for-the-badge)](results/results.csv)
 [![Classical mAP](https://img.shields.io/badge/Classical_mAP-0.499-64748b?style=for-the-badge)](results/results.csv)
