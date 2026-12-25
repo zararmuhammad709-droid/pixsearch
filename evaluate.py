@@ -57,8 +57,8 @@ def _chart(results: dict, path: Path) -> None:
     keys = ["P@1", "P@5", "P@10", "P@20", "mAP"]
     labels = {"classical": "Classical (colour+shape+texture)",
               "deep": "Deep (EfficientNet-B0)"}
-    colours = {"classical": "#8d8b9c", "deep": "#2dd4a0"}
-    fig, ax = plt.subplots(figsize=(9, 5), dpi=200)
+    colours = {"classical": "#94a3b8", "deep": "#0284c7"}
+    fig, ax = plt.subplots(figsize=(10, 5.8), dpi=220)
     width = 0.38
     for i, (name, metrics) in enumerate(results.items()):
         values = [metrics[k] for k in keys]
@@ -70,10 +70,16 @@ def _chart(results: dict, path: Path) -> None:
             ax.text(bar.get_x() + bar.get_width() / 2, value + 0.015,
                     f"{value:.3f}", ha="center", fontsize=9)
     ax.set_xticks(range(len(keys)), keys)
-    ax.set_ylim(0, 1.08)
+    ax.set_ylim(0, 1.15)
     ax.set_ylabel("Score")
-    ax.set_title("PixSearch by Muhammad Zarar - Corel-1K leave-one-out retrieval")
-    ax.legend(frameon=False)
+    fig.suptitle("PixSearch by Muhammad Zarar", fontsize=17,
+                 fontweight="bold", color="#0c4a6e", y=0.99)
+    ax.set_title("Corel-1K leave-one-out retrieval  ·  1,000 images  ·  query excluded",
+                 fontsize=11.5, color="#475569", pad=42)
+    # Legend above the axes, clear of bars and value labels.
+    ax.legend(frameon=False, fontsize=11.5, loc="lower center",
+              bbox_to_anchor=(0.5, 1.02), ncol=2, handlelength=1.4)
+    ax.yaxis.grid(True, color="#e2e8f0", linewidth=0.9, zorder=0)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(path)
