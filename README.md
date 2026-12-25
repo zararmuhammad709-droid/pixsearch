@@ -26,7 +26,7 @@ Both are searched by cosine similarity over Corel-1K (1,000 images,
 10 classes: africans, beaches, buildings, buses, dinosaurs, elephants,
 flowers, food, horses, mountains).
 
-![Classical vs deep retrieval quality](results/comparison.png?v=2)
+![Classical vs deep retrieval quality](results/comparison.png?v=3)
 
 ## Headline results
 
